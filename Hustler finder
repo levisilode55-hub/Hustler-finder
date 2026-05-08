@@ -1,0 +1,49 @@
+HTML
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hustler Finder</title>
+</head>
+
+<body>
+
+<h2>💼 Hustler Finder</h2>
+
+<input id="title" placeholder="Job title"><br><br>
+<input id="desc" placeholder="Description"><br><br>
+
+<button onclick="addJob()">Add Job</button>
+
+<div id="list"></div>
+
+<script>
+
+let jobs = [];
+
+function addJob(){
+let t = document.getElementById("title").value;
+let d = document.getElementById("desc").value;
+
+jobs.push({title:t,desc:d});
+render();
+}
+
+function render(){
+let list = document.getElementById("list");
+list.innerHTML="";
+
+jobs.forEach(j=>{
+list.innerHTML += `
+<div style="border:1px solid #ccc; padding:10px; margin:5px;">
+<h3>${j.title}</h3>
+<p>${j.desc}</p>
+</div>
+`;
+});
+}
+
+</script>
+
+</body>
+</html
